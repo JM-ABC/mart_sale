@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
+import { TextField, CTAButton } from '@toss/tds-mobile';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const CTAButtonFC = CTAButton as any;
 import { useAuth } from '@/context/AuthContext';
 import { useUpdateNeighborhood } from '@/hooks/useUser';
 
@@ -19,17 +23,11 @@ export default function OnboardingPage({ isSetup: _isSetup = false }: Props) {
     if (!neighborhood.trim()) return;
     setLoading(true);
     try {
-      let currentUser = user;
-      if (!currentUser) {
-        await signIn();
-        currentUser = user;
-      }
-      if (currentUser) {
-        await updateNeighborhood.mutateAsync({
-          userId: currentUser.id,
-          neighborhood: neighborhood.trim(),
-        });
-      }
+      const currentUser = user ?? await signIn();
+      await updateNeighborhood.mutateAsync({
+        userId: currentUser.id,
+        neighborhood: neighborhood.trim(),
+      });
       navigate('/feed');
     } catch {
       // alert 금지 — 추후 TDS 모달로 교체 예정
@@ -51,22 +49,24 @@ export default function OnboardingPage({ isSetup: _isSetup = false }: Props) {
         </p>
       </div>
 
-      <input
-        type="text"
-        value={neighborhood}
-        onChange={(e) => setNeighborhood(e.target.value)}
-        placeholder="예: 망월동, 상도동"
-        className="w-full p-4 bg-white border-2 border-gray-200 rounded-2xl text-xl font-bold text-gray-900 focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none transition-all mb-4"
-        onKeyDown={(e) => e.key === 'Enter' && handleStart()}
-      />
+      <div className="mb-4">
+        <TextField
+          variant="box"
+          label="동네 이름"
+          placeholder="예: 망월동, 상도동"
+          value={neighborhood}
+          onChange={(e) => setNeighborhood(e.target.value)}
+          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleStart()}
+        />
+      </div>
 
-      <button
+      <CTAButtonFC
         onClick={handleStart}
         disabled={!neighborhood.trim() || loading}
-        className="w-full py-5 bg-orange-600 text-white text-2xl font-black rounded-2xl disabled:opacity-40 disabled:bg-gray-300 transition-all"
+        disabledChildren="동네 이름을 입력해주세요"
       >
         {loading ? '설정 중...' : '세일 소식 받기 시작'}
-      </button>
+      </CTAButtonFC>
     </div>
   );
 }

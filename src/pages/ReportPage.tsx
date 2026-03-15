@@ -1,11 +1,14 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Calendar, CheckCircle2 } from 'lucide-react';
+import { Camera, Calendar } from 'lucide-react';
+import { TextField, CTAButton, PointToast } from '@toss/tds-mobile';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const CTAButtonFC = CTAButton as any;
 import { useAuth } from '@/context/AuthContext';
 import { useUser } from '@/hooks/useUser';
 import { useReport } from '@/hooks/useReport';
 import BottomNav from '@/components/BottomNav';
-import { PointToast } from '@toss/tds-mobile';
 
 const DATE_OPTIONS = [
   { label: '오늘 마감', value: '오늘 마감', urgent: true },
@@ -73,28 +76,30 @@ export default function ReportPage() {
             </label>
           </section>
 
-          <input
-            type="text"
+          <TextField
+            variant="box"
+            label="마트 이름"
+            placeholder="예: 우리동네 홈마트"
             value={martName}
             onChange={e => setMartName(e.target.value)}
-            placeholder="마트 이름 (예: 우리동네 홈마트)"
-            className="w-full p-4 bg-white border-2 border-gray-200 rounded-2xl text-xl font-bold text-gray-900 focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none transition-all"
           />
 
-          <input
-            type="text"
+          <TextField
+            variant="box"
+            label="상품 이름"
+            placeholder="예: 특란 30구"
             value={itemName}
             onChange={e => setItemName(e.target.value)}
-            placeholder="상품 이름 (예: 특란 30구)"
-            className="w-full p-4 bg-white border-2 border-gray-200 rounded-2xl text-xl font-bold text-gray-900 focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none transition-all"
           />
 
-          <input
+          <TextField
+            variant="box"
+            label="세일 가격"
+            placeholder="예: 4500"
             type="number"
+            suffix="원"
             value={price}
             onChange={e => setPrice(e.target.value)}
-            placeholder="세일 가격 (예: 4500)"
-            className="w-full p-4 bg-white border-2 border-gray-200 rounded-2xl text-xl font-bold text-orange-600 focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none transition-all"
           />
 
           <section>
@@ -118,14 +123,12 @@ export default function ReportPage() {
             </div>
           </section>
 
-          <button
+          <CTAButtonFC
             onClick={handleSubmit}
             disabled={!isValid || report.isPending}
-            className="w-full mt-2 py-5 bg-orange-600 text-white text-2xl font-black rounded-2xl transition-all disabled:opacity-40 disabled:bg-gray-300 flex items-center justify-center gap-2"
           >
-            <CheckCircle2 className="w-7 h-7" />
             {report.isPending ? '등록 중...' : '이웃에게 알리고 100P 받기'}
-          </button>
+          </CTAButtonFC>
         </div>
       </main>
 
