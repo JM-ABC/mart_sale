@@ -7,7 +7,7 @@ import { useVerify } from '@/hooks/useVerify';
 import { useUser } from '@/hooks/useUser';
 import SaleCard from '@/components/SaleCard';
 import BottomNav from '@/components/BottomNav';
-import PointToast from '@/components/PointToast';
+import { PointToast } from '@toss/tds-mobile';
 
 export default function FeedPage() {
   const { user } = useAuth();
@@ -28,8 +28,8 @@ export default function FeedPage() {
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-gray-50 shadow-2xl flex flex-col">
-      <header className="bg-white px-5 pt-6 pb-4 border-b border-gray-200 sticky top-0 z-40">
-        <div className="flex justify-between items-center mb-1">
+      <main className="flex-1 pb-28 p-4">
+        <div className="flex justify-between items-center mb-1 pt-2">
           <div className="flex items-center gap-1.5 text-gray-900">
             <h1 className="text-2xl font-black">{userData?.neighborhood ?? '우리동네'}</h1>
             <ChevronRight className="text-gray-400 w-6 h-6" />
@@ -42,10 +42,7 @@ export default function FeedPage() {
             <span className="text-orange-600 font-bold">P</span>
           </div>
         </div>
-        <p className="text-gray-500 font-medium">우리동네 마감 세일, 놓치지 마세요!</p>
-      </header>
-
-      <main className="flex-1 pb-28 p-4">
+        <p className="text-gray-500 font-medium mb-4">우리동네 마감 세일, 놓치지 마세요!</p>
         {isLoading && (
           <div className="space-y-4">
             {[1, 2, 3].map(i => (
@@ -71,7 +68,12 @@ export default function FeedPage() {
         )}
       </main>
 
-      {toastInfo && <PointToast msg={toastInfo.msg} amount={toastInfo.amount} />}
+      <PointToast
+        open={!!toastInfo}
+        text={toastInfo ? `${toastInfo.text}${toastInfo.amount > 0 ? ` +${toastInfo.amount}P` : ''}` : ''}
+        onClose={() => {/* useVerify의 setTimeout이 처리 */}}
+        duration={3500}
+      />
       <BottomNav />
     </div>
   );

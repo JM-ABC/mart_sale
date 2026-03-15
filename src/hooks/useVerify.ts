@@ -9,7 +9,7 @@ interface VerifyInput {
 }
 
 interface ToastInfo {
-  msg: string;
+  text: string;
   amount: number;
 }
 
@@ -49,7 +49,7 @@ export function useVerify(userId: string | undefined) {
 
     onSuccess: ({ points }, { type }) => {
       setToastInfo({
-        msg: type === 'soldout' ? '품절 제보 감사합니다!' : '현장 확인 감사합니다!',
+        text: type === 'soldout' ? '품절 제보 감사합니다!' : '현장 확인 감사합니다!',
         amount: points,
       });
       setTimeout(() => setToastInfo(null), 3500);
@@ -62,7 +62,7 @@ export function useVerify(userId: string | undefined) {
           queryClient.setQueryData(key, data);
         });
       }
-      setToastInfo({ msg: '오류가 발생했습니다', amount: 0 });
+      setToastInfo({ text: '오류가 발생했습니다', amount: 0 });
       setTimeout(() => setToastInfo(null), 3000);
     },
   });

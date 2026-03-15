@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useUser } from '@/hooks/useUser';
 import { useReport } from '@/hooks/useReport';
 import BottomNav from '@/components/BottomNav';
-import PointToast from '@/components/PointToast';
+import { PointToast } from '@toss/tds-mobile';
 
 const DATE_OPTIONS = [
   { label: '오늘 마감', value: '오늘 마감', urgent: true },
@@ -129,7 +129,12 @@ export default function ReportPage() {
         </div>
       </main>
 
-      {showToast && <PointToast msg="새로운 세일 제보 완료!" amount={100} />}
+      <PointToast
+        open={showToast}
+        text="새로운 세일 제보 완료! +100P"
+        onClose={() => setShowToast(false)}
+        duration={2000}
+      />
       <BottomNav />
     </div>
   );
