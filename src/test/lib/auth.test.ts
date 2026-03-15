@@ -1,5 +1,20 @@
 import { describe, it, expect, vi } from 'vitest';
 
+// Supabase mock
+vi.mock('@/lib/supabase', () => ({
+  supabase: {
+    from: vi.fn().mockReturnThis(),
+    select: vi.fn().mockReturnThis(),
+    upsert: vi.fn().mockReturnThis(),
+    eq: vi.fn().mockReturnThis(),
+    single: vi.fn().mockResolvedValue({ data: { id: 'u1' }, error: null }),
+    auth: {
+      signInWithIdToken: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } }, error: null }),
+      getUser: vi.fn().mockResolvedValue({ data: { user: null } }),
+    },
+  },
+}));
+
 // SDK mock
 vi.mock('@apps-in-toss/web-framework', () => ({
   getOperationalEnvironment: vi.fn(() => 'web'),
