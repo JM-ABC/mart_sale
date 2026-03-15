@@ -2,13 +2,13 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Camera, Calendar } from 'lucide-react';
 import { TextField, CTAButton, PointToast } from '@toss/tds-mobile';
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const CTAButtonFC = CTAButton as any;
 import { useAuth } from '@/context/AuthContext';
 import { useUser } from '@/hooks/useUser';
 import { useReport } from '@/hooks/useReport';
 import BottomNav from '@/components/BottomNav';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const CTAButtonFC = CTAButton as any;
 
 const DATE_OPTIONS = [
   { label: '오늘 마감', value: '오늘 마감', urgent: true },

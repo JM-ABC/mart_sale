@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { TextField, CTAButton } from '@toss/tds-mobile';
+import { useAuth } from '@/context/AuthContext';
+import { useUpdateNeighborhood } from '@/hooks/useUser';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CTAButtonFC = CTAButton as any;
-import { useAuth } from '@/context/AuthContext';
-import { useUpdateNeighborhood } from '@/hooks/useUser';
 
 interface Props {
   isSetup?: boolean;
@@ -56,7 +57,7 @@ export default function OnboardingPage({ isSetup: _isSetup = false }: Props) {
           placeholder="예: 망월동, 상도동"
           value={neighborhood}
           onChange={(e) => setNeighborhood(e.target.value)}
-          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleStart()}
+          onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleStart()}
         />
       </div>
 
