@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd \\\"c:/Users/USER/Desktop/마트세일\\\" && git init && git add -A && git commit -m \\\"chore: initialize vite react-ts project with all dependencies and source files\\\"\",\"timeout\":30000,\"descriptio...",
+  "error": "Exit code 128\nInitialized empty Git repository in C:/Users/USER/Desktop/마트세일/.git/\nwarning: in the working copy of '.claude/settings.json', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of '.omc/sessions/4348f6b6-cea9-4e86-a9e5-7a2a8a9b363f.json', LF w...",
+  "timestamp": "2026-03-15T11:14:29.915Z",
+  "retry_count": 2
+}

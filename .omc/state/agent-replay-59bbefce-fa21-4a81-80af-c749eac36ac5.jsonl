@@ -1,0 +1,6 @@
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"brainstorming"}
+{"t":0,"agent":"accf992","agent_type":"explore","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"accf992","agent_type":"explore","event":"agent_stop","success":true,"duration_ms":53508}
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"writing-plans"}
+{"t":0,"agent":"a39c1e5","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"superpowers:executing-plans"}
