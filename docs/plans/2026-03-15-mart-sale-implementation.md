@@ -394,12 +394,16 @@ export async function signInWithToss(): Promise<User> {
   }
 
   // Step 3: 실제 토스 로그인
-  const { idToken } = await appLogin();
+  // ⚠️ 반환값: { authorizationCode, referrer } — idToken 아님 (템플릿 검수 반영)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { authorizationCode } = (await appLogin()) as any;
 
-  // Step 4: Supabase JWT 교환
+  // Step 4: 백엔드 서버로 authorizationCode 교환 (CLAUDE.md 필수)
+  // TODO: /api/auth/token 엔드포인트 구현 필요 (Supabase Edge Function or Express)
+  // NEVER expose Toss OAuth tokens client-side
   const { data, error } = await supabase.auth.signInWithIdToken({
-    provider: 'kakao', // 앱인토스는 자체 OIDC provider 사용 — 실제 provider 이름 확인 필요
-    token: idToken,
+    provider: 'kakao', // NOTE: 앱인토스 콘솔에서 실제 provider명 확인 필요
+    token: authorizationCode, // 임시 — 서버 구현 후 앱 JWT로 교체
   });
 
   if (error || !data.user) throw new Error('Supabase auth failed');
@@ -458,12 +462,22 @@ git commit -m "feat: add toss login with supabase jwt exchange"
 
 ```typescript
 // granite.config.ts
-import { defineConfig } from '@apps-in-toss/web-framework';
+// ⚠️ 템플릿 검수 반영: /config 서브패스 사용, appName 최상위, primaryColor 필수
+import { defineConfig } from '@apps-in-toss/web-framework/config';
 
 export default defineConfig({
+  appName: 'mart-sale',
   brand: {
-    appName: 'mart-sale',
     displayName: '동네 마트 타임세일',
+    primaryColor: '#EA580C',
+  },
+  web: {
+    host: 'localhost',
+    port: 5173,
+    commands: {
+      dev: 'vite',
+      build: 'vite build',
+    },
   },
   navigationBar: {
     withBackButton: true,
@@ -1073,7 +1087,7 @@ git commit -m "feat: add feed page, sale card, and useSales hook"
 **Files:**
 - Create: `src/hooks/useVerify.ts`
 - Create: `src/components/PointToast.tsx`
-- Create: `src/components/SoldOutOverlay.tsx`
+- ~~Create: `src/components/SoldOutOverlay.tsx`~~ → `SaleCard.tsx` 인라인으로 구현됨
 - Create: `src/test/hooks/useVerify.test.ts`
 
 **Step 1: useVerify 실패 테스트 작성**
@@ -1617,12 +1631,15 @@ Expected: 빌드 성공
 
 **Step 3: 출시 전 체크리스트 수동 확인**
 
-- [ ] `granite.config.ts` — `withBackButton: true`, `withHomeButton: true`
-- [ ] `index.html` — `user-scalable=no`, title 통일
-- [ ] `alert()`/`confirm()` 미사용 확인
-- [ ] SDK Dynamic Import + isSupported 패턴 모든 곳에 적용
-- [ ] 웹 환경(`getOperationalEnvironment() === 'web'`)에서 정상 동작 확인
-- [ ] `.env` 커밋되지 않았는지 확인: `git status`
+- [x] `granite.config.ts` — `withBackButton: true`, `withHomeButton: true`
+- [x] `index.html` — `user-scalable=no`, title 통일
+- [x] `alert()`/`confirm()` 미사용 — `console.error`로 대체
+- [x] SDK Dynamic Import + isSupported 패턴 (`auth.ts`)
+- [x] 웹 환경 mock 정상 동작 (테스트 통과)
+- [x] `.env` 커밋 방지 확인 (.gitignore)
+- [ ] Supabase 프로젝트/테이블/RLS/RPC 수동 설정 (Task 2)
+- [ ] 앱인토스 콘솔에서 OIDC provider명 및 실제 토큰 필드명 확인
+- [ ] `/appintoss-nongame-launch-checklist` 실행
 
 **Step 4: `/appintoss-nongame-launch-checklist` 스킬 실행**
 
