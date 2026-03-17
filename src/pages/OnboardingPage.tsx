@@ -3,39 +3,20 @@ import type { KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { TextField, CTAButton } from '@toss/tds-mobile';
-import { useAuth } from '@/context/AuthContext';
-import { useUpdateNeighborhood } from '@/hooks/useUser';
+import { useNeighborhood } from '@/hooks/useNeighborhood';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CTAButtonFC = CTAButton as any;
 
-interface Props {
-  isSetup?: boolean;
-}
-
-export default function OnboardingPage({ isSetup: _isSetup = false }: Props) {
-  const [neighborhood, setNeighborhood] = useState('');
-  const [loading, setLoading] = useState(false);
-  const { user, signIn } = useAuth();
-  const updateNeighborhood = useUpdateNeighborhood();
+export default function OnboardingPage() {
+  const [input, setInput] = useState('');
+  const { setNeighborhood } = useNeighborhood();
   const navigate = useNavigate();
 
-  const handleStart = async () => {
-    if (!neighborhood.trim()) return;
-    setLoading(true);
-    try {
-      const currentUser = user ?? await signIn();
-      await updateNeighborhood.mutateAsync({
-        userId: currentUser.id,
-        neighborhood: neighborhood.trim(),
-      });
-      navigate('/feed');
-    } catch {
-      // alert 금지 — 추후 TDS 모달로 교체 예정
-      console.error('동네 설정 오류');
-    } finally {
-      setLoading(false);
-    }
+  const handleStart = () => {
+    if (!input.trim()) return;
+    setNeighborhood(input.trim());
+    navigate('/feed');
   };
 
   return (
@@ -55,18 +36,18 @@ export default function OnboardingPage({ isSetup: _isSetup = false }: Props) {
           variant="box"
           label="동네 이름"
           placeholder="예: 망월동, 상도동"
-          value={neighborhood}
-          onChange={(e) => setNeighborhood(e.target.value)}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleStart()}
         />
       </div>
 
       <CTAButtonFC
         onClick={handleStart}
-        disabled={!neighborhood.trim() || loading}
+        disabled={!input.trim()}
         disabledChildren="동네 이름을 입력해주세요"
       >
-        {loading ? '설정 중...' : '세일 소식 받기 시작'}
+        세일 소식 받기 시작
       </CTAButtonFC>
     </div>
   );
