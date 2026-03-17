@@ -26,11 +26,11 @@ export default function BottomNav() {
       </button>
 
       <button
-        onClick={() => navigate('/profile')}
-        className={`flex flex-col items-center gap-1 ${pathname === '/profile' ? 'text-gray-900' : 'text-gray-400'}`}
+        onClick={() => navigate('/settings')}
+        className={`flex flex-col items-center gap-1 ${pathname === '/settings' ? 'text-gray-900' : 'text-gray-400'}`}
       >
         <User className="w-7 h-7" strokeWidth={2} />
-        <span className="text-sm font-bold">내 정보</span>
+        <span className="text-sm font-bold">설정</span>
       </button>
     </nav>
   );
