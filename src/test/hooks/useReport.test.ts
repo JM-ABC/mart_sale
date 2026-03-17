@@ -10,7 +10,7 @@ describe('useReport', () => {
     const { mockSupabase } = await import('../mocks/supabase');
     mockSupabase.single.mockResolvedValue({ data: { id: 'sale-new' }, error: null });
 
-    const { result } = renderHook(() => useReport('user-1', '망월동'), { wrapper: createWrapper() });
+    const { result } = renderHook(() => useReport('망월동'), { wrapper: createWrapper() });
 
     await act(async () => {
       const res = await result.current.mutateAsync({

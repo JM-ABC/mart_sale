@@ -26,8 +26,8 @@ export function useVerify() {
       const previousSales = queryClient.getQueriesData({ queryKey: ['sales'] });
 
       if (type === 'soldout') {
-        queryClient.setQueriesData({ queryKey: ['sales'] }, (old: Sale[] | undefined) =>
-          old?.map(s => s.id === saleId ? { ...s, status: 'soldout' } : s)
+        queryClient.setQueriesData({ queryKey: ['sales'] }, (old: unknown) =>
+          Array.isArray(old) ? old.map((s: Sale) => s.id === saleId ? { ...s, status: 'soldout' } : s) : old
         );
       }
 

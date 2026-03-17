@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ChevronRight } from 'lucide-react';
@@ -45,17 +44,16 @@ export default function FeedPage() {
         )}
 
         <div ref={listRef} className="space-y-4">
-          {sales.map((sale, index) => (
-            <React.Fragment key={sale.id}>
-              <SaleCard
-                sale={sale}
-                isSoldout={sale.status === 'soldout'}
-                onVerify={(type) => verify({ saleId: sale.id, type })}
-              />
-              {index === 2 && <BannerAd />}
-            </React.Fragment>
+          {sales.map(sale => (
+            <SaleCard
+              key={sale.id}
+              sale={sale}
+              isSoldout={sale.status === 'soldout'}
+              onVerify={(type) => verify({ saleId: sale.id, type })}
+            />
           ))}
         </div>
+        {sales.length > 2 && <div className="mt-4"><BannerAd /></div>}
 
         {!isLoading && sales.length === 0 && (
           <div className="text-center py-20 text-gray-400">
