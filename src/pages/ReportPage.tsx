@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Camera, Calendar } from 'lucide-react';
-import { TextField, CTAButton, PointToast } from '@toss/tds-mobile';
-import { useAuth } from '@/context/AuthContext';
-import { useUser } from '@/hooks/useUser';
+import { TextField, CTAButton } from '@toss/tds-mobile';
+import { useNeighborhood } from '@/hooks/useNeighborhood';
 import { useReport } from '@/hooks/useReport';
 import BottomNav from '@/components/BottomNav';
 
@@ -17,9 +16,8 @@ const DATE_OPTIONS = [
 ];
 
 export default function ReportPage() {
-  const { user } = useAuth();
-  const { data: userData } = useUser(user?.id);
-  const report = useReport(user?.id, userData?.neighborhood);
+  const { neighborhood } = useNeighborhood();
+  const report = useReport(neighborhood);
   const navigate = useNavigate();
   const formRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +27,6 @@ export default function ReportPage() {
   const [endDate, setEndDate] = useState(DATE_OPTIONS[0]);
   const [imageFile, setImageFile] = useState<File | undefined>();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [showToast, setShowToast] = useState(false);
 
   const isValid = martName.trim() && itemName.trim() && price.trim();
 
@@ -38,6 +35,23 @@ export default function ReportPage() {
     if (!file) return;
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
+  };
+
+  const showFullScreenAdThenNavigate = async () => {
+    try {
+      const { loadFullScreenAd, showFullScreenAd } = await import('@apps-in-toss/web-framework');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      if ((loadFullScreenAd as any).isSupported?.() !== true) {
+        navigate('/feed');
+        return;
+      }
+      await loadFullScreenAd();
+      await showFullScreenAd();
+    } catch {
+      // 광고 실패해도 피드로 이동
+    } finally {
+      navigate('/feed');
+    }
   };
 
   const handleSubmit = async () => {
@@ -50,8 +64,7 @@ export default function ReportPage() {
       is_urgent: endDate.urgent,
       image_file: imageFile,
     });
-    setShowToast(true);
-    setTimeout(() => navigate('/feed'), 2000);
+    await showFullScreenAdThenNavigate();
   };
 
   return (
@@ -76,31 +89,14 @@ export default function ReportPage() {
             </label>
           </section>
 
-          <TextField
-            variant="box"
-            label="마트 이름"
-            placeholder="예: 우리동네 홈마트"
-            value={martName}
-            onChange={e => setMartName(e.target.value)}
-          />
+          <TextField variant="box" label="마트 이름" placeholder="예: 우리동네 홈마트"
+            value={martName} onChange={e => setMartName(e.target.value)} />
 
-          <TextField
-            variant="box"
-            label="상품 이름"
-            placeholder="예: 특란 30구"
-            value={itemName}
-            onChange={e => setItemName(e.target.value)}
-          />
+          <TextField variant="box" label="상품 이름" placeholder="예: 특란 30구"
+            value={itemName} onChange={e => setItemName(e.target.value)} />
 
-          <TextField
-            variant="box"
-            label="세일 가격"
-            placeholder="예: 4500"
-            type="number"
-            suffix="원"
-            value={price}
-            onChange={e => setPrice(e.target.value)}
-          />
+          <TextField variant="box" label="세일 가격" placeholder="예: 4500"
+            type="number" suffix="원" value={price} onChange={e => setPrice(e.target.value)} />
 
           <section>
             <label className="text-lg font-bold text-gray-800 flex items-center gap-2 mb-3">
@@ -123,21 +119,12 @@ export default function ReportPage() {
             </div>
           </section>
 
-          <CTAButtonFC
-            onClick={handleSubmit}
-            disabled={!isValid || report.isPending}
-          >
-            {report.isPending ? '등록 중...' : '이웃에게 알리고 100P 받기'}
+          <CTAButtonFC onClick={handleSubmit} disabled={!isValid || report.isPending}>
+            {report.isPending ? '등록 중...' : '이웃에게 알리기'}
           </CTAButtonFC>
         </div>
       </main>
 
-      <PointToast
-        open={showToast}
-        text="새로운 세일 제보 완료! +100P"
-        onClose={() => setShowToast(false)}
-        duration={2000}
-      />
       <BottomNav />
     </div>
   );
