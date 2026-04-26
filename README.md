@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# 동네세일 생중계
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+우리 동네 마트·슈퍼의 마감 세일 정보를 실시간으로 제보하고 공유하는 토스 미니앱입니다.
 
-Currently, two official plugins are available:
+## 주요 기능
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **세일 피드** — 동네별 마감 세일 카드 목록 조회
+- **제보하기** — 세일 정보 직접 등록 (상품명, 가격, 위치, 사진)
+- **검증하기** — 다른 사용자의 제보에 "맞아요 / 아니에요" 투표
+- **동네 선택** — 서울 주요 동 + 직접 입력 지원
+- **배너 광고** — TossAds 배너 (3건 이상 피드 시 노출)
 
-## React Compiler
+## 기술 스택
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 분류 | 기술 |
+|------|------|
+| 프레임워크 | React 19 + TypeScript + Vite |
+| 스타일 | Tailwind CSS v4 + TDS Mobile |
+| 상태 관리 | TanStack Query v5 |
+| 백엔드 | Supabase (PostgreSQL) |
+| 애니메이션 | GSAP + Lenis |
+| 플랫폼 | AppsInToss (앱인토스) Web Framework |
 
-## Expanding the ESLint configuration
+## 시작하기
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+> 토스 개발 환경(`granite dev`)이 필요합니다.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 빌드 & 배포
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build   # 타입 체크 + Vite 빌드
+npm run deploy  # 앱인토스 배포
+```
+
+## 프로젝트 구조
+
+```
+src/
+├── components/   # SaleCard, BannerAd, BottomNav 등
+├── hooks/        # useSales, useVerify, useReport, useNeighborhood 등
+└── pages/        # FeedPage, ReportPage, EditSalePage, SettingsPage
+```
+
+## 환경 변수
+
+`.env` 파일에 Supabase 접속 정보를 설정합니다.
+
+```env
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
 ```
