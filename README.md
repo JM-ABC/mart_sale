@@ -4,9 +4,12 @@
 
 ## 주요 기능
 
+- **온보딩** — 첫 실행 시 동네 이름 입력 후 피드 진입
 - **세일 피드** — 동네별 마감 세일 카드 목록 조회
 - **제보하기** — 세일 정보 직접 등록 (상품명, 가격, 위치, 사진)
 - **검증하기** — 다른 사용자의 제보에 "맞아요 / 아니에요" 투표
+- **댓글** — 세일 게시물별 닉네임 기반 댓글 작성
+- **수정 / 삭제** — 본인 제보 수정, 관리자 모드에서 게시물 삭제
 - **동네 선택** — 서울 주요 동 + 직접 입력 지원
 - **배너 광고** — TossAds 배너 (3건 이상 피드 시 노출)
 
@@ -33,7 +36,7 @@ npm run dev
 ## 빌드 & 배포
 
 ```bash
-npm run build   # 타입 체크 + Vite 빌드
+npm run build   # 타입 체크 + 빌드 (ait build)
 npm run deploy  # 앱인토스 배포
 ```
 
@@ -41,9 +44,11 @@ npm run deploy  # 앱인토스 배포
 
 ```
 src/
-├── components/   # SaleCard, BannerAd, BottomNav 등
-├── hooks/        # useSales, useVerify, useReport, useNeighborhood 등
-└── pages/        # FeedPage, ReportPage, EditSalePage, SettingsPage
+├── components/   # SaleCard, CommentSection, BannerAd, BottomNav
+├── hooks/        # useSales, useReport, useEditSale, useDeleteSale,
+│                 # useVerify, useComments, useAddComment, useNickname,
+│                 # useNeighborhood(s), useAdminMode, useAdminDeleteSale, useReporterId
+└── pages/        # OnboardingPage, FeedPage, ReportPage, EditSalePage, SettingsPage
 ```
 
 ## 환경 변수
